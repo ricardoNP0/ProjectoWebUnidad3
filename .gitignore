@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/.vs/
+**/node_modules/
+**/.expo/
+**/dist/
+**/build/
+*.user
+*.suo
+.env
+.env.local
+
