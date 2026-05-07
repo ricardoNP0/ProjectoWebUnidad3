@@ -1,17 +1,15 @@
-import { Navigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+﻿import React, { useContext } from 'react';
+import { Navigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext.jsx';
 
-export default function AdminRoute({ children }) {
-  const auth = useAuth()
-
-  if (!auth?.isAuthenticated) {
-    return <Navigate to="/login" replace />
+const AdminRoute = ({ children }) => {
+  const { isAuthenticated, rol } = useContext(AuthContext) || {};
+  
+  if (!isAuthenticated || rol !== 'Admin') {
+    return <Navigate to="/" replace />;
   }
 
-  if (auth.rol !== 'Admin') {
-    return <Navigate to="/" replace />
-  }
+  return children;
+};
 
-  return children
-}
-
+export default AdminRoute;

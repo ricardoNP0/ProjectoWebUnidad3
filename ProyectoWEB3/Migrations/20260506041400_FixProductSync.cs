@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ProyectoWEB3.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class FixProductSync : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -238,7 +238,7 @@ namespace ProyectoWEB3.Migrations
             migrationBuilder.InsertData(
                 table: "Usuarios",
                 columns: new[] { "Id", "Activo", "Apellido", "Email", "FechaRegistro", "Nombre", "PasswordHash", "RolId" },
-                values: new object[] { 1, true, "ShopLite", "admin@shoplite.com", new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Admin", "$2a$11$6cY1jQj6wb7Y6yBBmq2Rk.LTVdKbo0HQE0zBD2ITQy3MFMQWLrSm.", 1 });
+                values: new object[] { 1, true, "ShopLite", "admin@shoplite.com", new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Admin", "Admin123*", 1 });
 
             migrationBuilder.InsertData(
                 table: "Carritos",

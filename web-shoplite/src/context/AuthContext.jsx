@@ -1,16 +1,28 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 
-const AuthContext = createContext(null)
+export const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
   const [rol, setRol] = useState(() => localStorage.getItem('rol'))
+  
+  const [showLoginModal, setShowLoginModal] = useState(false)
+  const [showRegisterModal, setShowRegisterModal] = useState(false)
+  
+  const [cartItems, setCartItems] = useState([])
+  const [isCartOpen, setIsCartOpen] = useState(false)
 
-  const login = (authData) => {
-    localStorage.setItem('token', authData.token)
-    localStorage.setItem('rol', authData.rol)
-    setToken(authData.token)
-    setRol(authData.rol)
+  const login = (email) => {
+    // Lógica dinámica para pruebas locales (mock)
+    const assignedRole = email.includes('admin') ? 'Admin' : 'Cliente';
+    const mockToken = 'token-demo-123';
+    
+    localStorage.setItem('token', mockToken)
+    localStorage.setItem('rol', assignedRole)
+    setToken(mockToken)
+    setRol(assignedRole)
+    setShowLoginModal(false)
+    return assignedRole; // Retornar rol para manejo de redirección
   }
 
   const logout = () => {
@@ -18,6 +30,24 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('rol')
     setToken(null)
     setRol(null)
+    setCartItems([])
+    setIsCartOpen(false)
+  }
+
+  const addToCart = (product) => {
+    if (!token) {
+      setShowLoginModal(true)
+      return
+    }
+    setCartItems(prev => [...prev, product])
+  }
+
+  const emptyCart = () => {
+    setCartItems([])
+  }
+
+  const removeFromCart = (indexToRemove) => {
+    setCartItems(prev => prev.filter((_, index) => index !== indexToRemove))
   }
 
   const value = useMemo(
@@ -27,8 +57,19 @@ export function AuthProvider({ children }) {
       logout,
       rol,
       token,
+      showLoginModal,
+      setShowLoginModal,
+      showRegisterModal,
+      setShowRegisterModal,
+      cartItems,
+      cartCount: cartItems.length,
+      addToCart,
+      removeFromCart,
+      emptyCart,
+      isCartOpen,
+      setIsCartOpen
     }),
-    [rol, token],
+    [rol, token, showLoginModal, showRegisterModal, cartItems, isCartOpen],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
@@ -37,4 +78,3 @@ export function AuthProvider({ children }) {
 export function useAuth() {
   return useContext(AuthContext)
 }
-

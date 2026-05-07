@@ -1,39 +1,52 @@
-.navbar {
-  background: #102a43;
-  color: #ffffff;
+﻿.amazon-navbar {
+    background-color: #131921 !important;
 }
 
-.navbar-inner {
-  align-items: center;
-  display: flex;
-  min-height: 64px;
-  justify-content: space-between;
+.search-select {
+    background-color: #f3f3f3;
+    border: none;
+    border-right: 1px solid #cdcdcd !important;
+    border-radius: 4px 0 0 4px !important;
+    color: #333;
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
-.brand {
-  color: #ffffff;
-  font-size: 22px;
-  font-weight: 800;
-  text-decoration: none;
+.search-select:focus,
+.check-input:focus {
+    box-shadow: 0 0 0 2px #f90 inset;
+    outline: none;
 }
 
-.nav-links {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+.check-input {
+    border: none;
 }
 
-.nav-links a,
-.logout {
-  color: #ffffff;
-  text-decoration: none;
+.search-btn {
+    background-color: #febd69 !important;
+    border: none !important;
+    border-radius: 0 4px 4px 0 !important;
 }
 
-.logout {
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  padding: 0;
+.search-btn:hover {
+    background-color: #f3a847 !important;
 }
 
+.cart-badge {
+    top: 5px !important;
+    left: 20px !important;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.25em 0.5em;
+    color: #f08804 !important;
+    background-color: transparent !important;
+}
+
+.fs-7 {
+    font-size: 0.75rem;
+}
+
+/* Reducción de border radius para navs dropdowns */
+.dropdown-menu {
+    border-radius: 4px;
+}

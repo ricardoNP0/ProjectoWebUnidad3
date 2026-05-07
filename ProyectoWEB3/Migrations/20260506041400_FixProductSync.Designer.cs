@@ -12,8 +12,8 @@ using ProyectoWEB3.Data;
 namespace ProyectoWEB3.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260504235100_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260506041400_FixProductSync")]
+    partial class FixProductSync
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -481,7 +481,7 @@ namespace ProyectoWEB3.Migrations
                             Email = "admin@shoplite.com",
                             FechaRegistro = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Admin",
-                            PasswordHash = "$2a$11$6cY1jQj6wb7Y6yBBmq2Rk.LTVdKbo0HQE0zBD2ITQy3MFMQWLrSm.",
+                            PasswordHash = "Admin123*",
                             RolId = 1
                         });
                 });

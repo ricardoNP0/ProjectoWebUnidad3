@@ -1,4 +1,4 @@
-export default function CartItem({ item }) {
+﻿export default function CartItem({ item }) {
   return (
     <article className="card">
       <h3>{item.nombre}</h3>

@@ -122,7 +122,7 @@ public class AppDbContext : DbContext
                 Nombre = "Admin",
                 Apellido = "ShopLite",
                 Email = "admin@shoplite.com",
-                PasswordHash = "$2a$11$6cY1jQj6wb7Y6yBBmq2Rk.LTVdKbo0HQE0zBD2ITQy3MFMQWLrSm.",
+                PasswordHash = "Admin123*",
                 RolId = 1,
                 FechaRegistro = seedDate,
                 Activo = true

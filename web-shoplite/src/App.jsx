@@ -1,88 +1,56 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import './App.css'
-import Navbar from './components/Navbar.jsx'
-import AdminRoute from './components/AdminRoute.jsx'
-import ProtectedRoute from './components/ProtectedRoute.jsx'
-import { AuthProvider } from './context/AuthContext.jsx'
-import AdminCategories from './pages/AdminCategories.jsx'
-import AdminDashboard from './pages/AdminDashboard.jsx'
-import AdminOrders from './pages/AdminOrders.jsx'
-import AdminProducts from './pages/AdminProducts.jsx'
-import Cart from './pages/Cart.jsx'
-import Home from './pages/Home.jsx'
-import Login from './pages/Login.jsx'
-import MyOrders from './pages/MyOrders.jsx'
-import ProductDetail from './pages/ProductDetail.jsx'
-import Register from './pages/Register.jsx'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+import './App.css';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import AdminRoute from './components/AdminRoute.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import AuthModals from './components/AuthModals.jsx';
+import CartSidebar from './components/CartSidebar.jsx';
+import AdminLayout from './components/AdminLayout.jsx';
+
+import AdminCategories from './pages/AdminCategories.jsx';
+import AdminDashboard from './pages/AdminDashboard.jsx';
+import AdminOrders from './pages/AdminOrders.jsx';
+import AdminProducts from './pages/AdminProducts.jsx';
+import Home from './pages/Home.jsx';
+import MyOrders from './pages/MyOrders.jsx';
+import ProductDetail from './pages/ProductDetail.jsx';
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="app-shell">
+        <div className="app-shell bg-light min-vh-100 d-flex flex-column">
           <Navbar />
-          <main className="container page">
+          <AuthModals />
+          <CartSidebar />
+          <main className="flex-grow-1">
             <Routes>
+              {/* Rutas Públicas */}
               <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/registro" element={<Register />} />
-              <Route path="/productos/:id" element={<ProductDetail />} />
-              <Route
-                path="/carrito"
-                element={
-                  <ProtectedRoute>
-                    <Cart />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/mis-pedidos"
-                element={
-                  <ProtectedRoute>
-                    <MyOrders />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/admin"
-                element={
-                  <AdminRoute>
-                    <AdminDashboard />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/productos"
-                element={
-                  <AdminRoute>
-                    <AdminProducts />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/categorias"
-                element={
-                  <AdminRoute>
-                    <AdminCategories />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/pedidos"
-                element={
-                  <AdminRoute>
-                    <AdminOrders />
-                  </AdminRoute>
-                }
-              />
+              <Route path="/producto/:id" element={<ProductDetail />} />
+              
+              {/* Rutas Privadas Cliente */}
+              <Route path="/mis-pedidos" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
+              
+              {/* Rutas Privadas Admin con Layout */}
+              <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+                <Route index element={<AdminDashboard />} />
+                <Route path="productos" element={<AdminProducts />} />
+                <Route path="categorias" element={<AdminCategories />} />
+                <Route path="pedidos" element={<AdminOrders />} />
+              </Route>
+              
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <Footer />
         </div>
       </BrowserRouter>
     </AuthProvider>
-  )
+  );
 }
 
-export default App
-
+export default App;

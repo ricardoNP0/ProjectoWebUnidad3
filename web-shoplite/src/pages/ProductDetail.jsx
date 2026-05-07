@@ -1,4 +1,4 @@
-export default function ProductDetail() {
+﻿export default function ProductDetail() {
   return (
     <section className="card">
       <h1>Detalle de producto</h1>

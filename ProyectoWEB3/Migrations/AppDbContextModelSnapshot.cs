@@ -478,7 +478,7 @@ namespace ProyectoWEB3.Migrations
                             Email = "admin@shoplite.com",
                             FechaRegistro = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Nombre = "Admin",
-                            PasswordHash = "$2a$11$6cY1jQj6wb7Y6yBBmq2Rk.LTVdKbo0HQE0zBD2ITQy3MFMQWLrSm.",
+                            PasswordHash = "Admin123*",
                             RolId = 1
                         });
                 });

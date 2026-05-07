@@ -1,4 +1,4 @@
-export default function Register() {
+﻿export default function Register() {
   return (
     <section className="card">
       <h1>Registro</h1>
