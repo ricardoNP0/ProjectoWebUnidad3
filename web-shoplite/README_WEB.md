@@ -2,7 +2,7 @@
 
 Esta carpeta es la aplicacion web para computadora.
 
-## Tecnologia
+## Tecnología
 
 - React.
 - Vite.
@@ -50,6 +50,5 @@ src/
 
 1. Cambiar datos demo por consumo real con `src/services/api.js`.
 2. Implementar login real contra `/api/auth/login`.
-3. Implementar catalogo, carrito, pedidos y panel admin.
+3. Implementar catálogo, carrito, pedidos y panel admin.
 4. Guardar `token` y `rol` reales en `AuthContext`.
-

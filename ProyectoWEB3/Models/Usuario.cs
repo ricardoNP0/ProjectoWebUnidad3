@@ -14,5 +14,5 @@ public class Usuario
 
     public Carrito? Carrito { get; set; }
     public ICollection<Pedido> Pedidos { get; set; } = new List<Pedido>();
+    public ICollection<DireccionEnvio> DireccionesEnvio { get; set; } = new List<DireccionEnvio>();
 }
-

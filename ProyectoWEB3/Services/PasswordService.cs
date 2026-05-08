@@ -12,4 +12,3 @@ public class PasswordService
         return BCrypt.Net.BCrypt.Verify(password, passwordHash);
     }
 }
-

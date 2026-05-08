@@ -59,13 +59,16 @@ public class PedidosController : ControllerBase
 
         await using var transaction = await _context.Database.BeginTransactionAsync();
 
+        var direccionEnvio = request.DireccionEnvio.Trim();
+        var telefonoContacto = request.TelefonoContacto.Trim();
+
         var pedido = new Pedido
         {
             UsuarioId = userId,
             FechaPedido = DateTime.UtcNow,
             Estado = "Pendiente",
-            DireccionEnvio = request.DireccionEnvio.Trim(),
-            TelefonoContacto = request.TelefonoContacto.Trim()
+            DireccionEnvio = direccionEnvio,
+            TelefonoContacto = telefonoContacto
         };
 
         foreach (var item in carrito.Detalles)
@@ -87,13 +90,41 @@ public class PedidosController : ControllerBase
 
         pedido.Total = pedido.Detalles.Sum(item => item.Subtotal);
 
+        var direccionGuardada = await _context.DireccionesEnvio.FirstOrDefaultAsync(item =>
+            item.UsuarioId == userId
+            && item.Activa
+            && item.Direccion == direccionEnvio
+            && item.TelefonoContacto == telefonoContacto);
+
+        if (direccionGuardada is null)
+        {
+            _context.DireccionesEnvio.Add(new DireccionEnvio
+            {
+                UsuarioId = userId,
+                Direccion = direccionEnvio,
+                TelefonoContacto = telefonoContacto,
+                UltimoUso = DateTime.UtcNow,
+                Activa = true
+            });
+        }
+        else
+        {
+            direccionGuardada.UltimoUso = DateTime.UtcNow;
+        }
+
         _context.Pedidos.Add(pedido);
         _context.CarritoDetalles.RemoveRange(carrito.Detalles);
 
         await _context.SaveChangesAsync();
         await transaction.CommitAsync();
 
-        return Ok(new { message = "Pedido creado correctamente", pedido.Id, pedido.Total, pedido.Estado });
+        return Ok(new
+        {
+            message = "Pedido creado correctamente. La tienda se contactará pronto contigo por WhatsApp para coordinar la entrega.",
+            pedido.Id,
+            pedido.Total,
+            pedido.Estado
+        });
     }
 
     [HttpGet("mis-pedidos")]
@@ -189,6 +220,8 @@ public class PedidosController : ControllerBase
                 detalle.Id,
                 detalle.ProductoId,
                 Producto = detalle.Producto != null ? detalle.Producto.Nombre : string.Empty,
+                ImagenUrl = detalle.Producto != null ? detalle.Producto.ImagenUrl : null,
+                Descripcion = detalle.Producto != null ? detalle.Producto.Descripcion : null,
                 detalle.Cantidad,
                 detalle.PrecioUnitario,
                 detalle.Subtotal
@@ -202,4 +235,3 @@ public class PedidosController : ControllerBase
         return int.TryParse(userId, out var id) ? id : 0;
     }
 }
-

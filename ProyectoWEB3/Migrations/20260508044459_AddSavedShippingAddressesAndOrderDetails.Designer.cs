@@ -12,8 +12,8 @@ using ProyectoWEB3.Data;
 namespace ProyectoWEB3.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260504235100_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260508044459_AddSavedShippingAddressesAndOrderDetails")]
+    partial class AddSavedShippingAddressesAndOrderDetails
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -120,8 +120,8 @@ namespace ProyectoWEB3.Migrations
                         {
                             Id = 1,
                             Activo = true,
-                            Descripcion = "Productos tecnologicos",
-                            Nombre = "Tecnologia"
+                            Descripcion = "Productos tecnológicos",
+                            Nombre = "Tecnología"
                         },
                         new
                         {
@@ -148,7 +148,7 @@ namespace ProyectoWEB3.Migrations
                         {
                             Id = 5,
                             Activo = true,
-                            Descripcion = "Articulos deportivos",
+                            Descripcion = "Artículos deportivos",
                             Nombre = "Deportes"
                         },
                         new
@@ -165,6 +165,38 @@ namespace ProyectoWEB3.Migrations
                             Descripcion = "Accesorios variados",
                             Nombre = "Accesorios"
                         });
+                });
+
+            modelBuilder.Entity("ProyectoWEB3.Models.DireccionEnvio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activa")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TelefonoContacto")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UltimoUso")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("DireccionesEnvio");
                 });
 
             modelBuilder.Entity("ProyectoWEB3.Models.Pedido", b =>
@@ -286,7 +318,7 @@ namespace ProyectoWEB3.Migrations
                             CategoriaId = 2,
                             Descripcion = "Mouse gamer con luces RGB",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Mouse+Gamer",
+                            ImagenUrl = "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=80",
                             Nombre = "Mouse Gamer RGB",
                             Precio = 120m,
                             Stock = 20
@@ -296,10 +328,10 @@ namespace ProyectoWEB3.Migrations
                             Id = 2,
                             Activo = true,
                             CategoriaId = 1,
-                            Descripcion = "Teclado mecanico para escritorio",
+                            Descripcion = "Teclado mecánico para escritorio",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Teclado",
-                            Nombre = "Teclado Mecanico",
+                            ImagenUrl = "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Teclado Mecánico",
                             Precio = 250m,
                             Stock = 15
                         },
@@ -308,10 +340,10 @@ namespace ProyectoWEB3.Migrations
                             Id = 3,
                             Activo = true,
                             CategoriaId = 1,
-                            Descripcion = "Audifonos inalambricos",
+                            Descripcion = "Audífonos inalámbricos",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Audifonos",
-                            Nombre = "Audifonos Bluetooth",
+                            ImagenUrl = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Audífonos Bluetooth",
                             Precio = 180m,
                             Stock = 25
                         },
@@ -320,9 +352,9 @@ namespace ProyectoWEB3.Migrations
                             Id = 4,
                             Activo = true,
                             CategoriaId = 2,
-                            Descripcion = "Silla gamer ergonomica",
+                            Descripcion = "Silla gamer ergonómica",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Silla+Gamer",
+                            ImagenUrl = "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=80",
                             Nombre = "Silla Gamer",
                             Precio = 950m,
                             Stock = 8
@@ -334,7 +366,7 @@ namespace ProyectoWEB3.Migrations
                             CategoriaId = 1,
                             Descripcion = "Monitor LED Full HD",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Monitor",
+                            ImagenUrl = "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80",
                             Nombre = "Monitor 27 pulgadas",
                             Precio = 1300m,
                             Stock = 10
@@ -346,7 +378,7 @@ namespace ProyectoWEB3.Migrations
                             CategoriaId = 1,
                             Descripcion = "Laptop para estudio y trabajo",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Laptop",
+                            ImagenUrl = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80",
                             Nombre = "Laptop Lenovo",
                             Precio = 4200m,
                             Stock = 6
@@ -358,7 +390,7 @@ namespace ProyectoWEB3.Migrations
                             CategoriaId = 7,
                             Descripcion = "Mochila resistente para uso diario",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Mochila",
+                            ImagenUrl = "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
                             Nombre = "Mochila Urbana",
                             Precio = 160m,
                             Stock = 30
@@ -368,10 +400,10 @@ namespace ProyectoWEB3.Migrations
                             Id = 8,
                             Activo = true,
                             CategoriaId = 1,
-                            Descripcion = "Camara web para videollamadas",
+                            Descripcion = "Cámara web para videollamadas",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Camara",
-                            Nombre = "Camara Web HD",
+                            ImagenUrl = "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Cámara Web HD",
                             Precio = 210m,
                             Stock = 12
                         },
@@ -382,7 +414,7 @@ namespace ProyectoWEB3.Migrations
                             CategoriaId = 2,
                             Descripcion = "Control compatible para juegos",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Control",
+                            ImagenUrl = "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=900&q=80",
                             Nombre = "Control Xbox",
                             Precio = 480m,
                             Stock = 9
@@ -394,9 +426,129 @@ namespace ProyectoWEB3.Migrations
                             CategoriaId = 6,
                             Descripcion = "Libro introductorio de C#",
                             FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ImagenUrl = "https://placehold.co/600x400?text=Libro+C%23",
-                            Nombre = "Libro de Programacion C#",
+                            ImagenUrl = "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Libro de Programación C#",
                             Precio = 140m,
+                            Stock = 18
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Activo = true,
+                            CategoriaId = 5,
+                            Descripcion = "Reloj inteligente para entrenamiento y salud",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Smartwatch Deportivo",
+                            Precio = 390m,
+                            Stock = 14
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Activo = true,
+                            CategoriaId = 1,
+                            Descripcion = "Parlante portátil con sonido estéreo",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Parlante Bluetooth",
+                            Precio = 220m,
+                            Stock = 22
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Activo = true,
+                            CategoriaId = 1,
+                            Descripcion = "Tablet para estudio, lectura y entretenimiento",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Tablet 10 pulgadas",
+                            Precio = 980m,
+                            Stock = 11
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Activo = true,
+                            CategoriaId = 1,
+                            Descripcion = "Impresora compacta para oficina y hogar",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Impresora Multifuncional",
+                            Precio = 760m,
+                            Stock = 9
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Activo = true,
+                            CategoriaId = 2,
+                            Descripcion = "Tarjeta gráfica para gaming y diseño",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Tarjeta Gráfica RTX",
+                            Precio = 2850m,
+                            Stock = 5
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Activo = true,
+                            CategoriaId = 3,
+                            Descripcion = "Escritorio moderno para estudio y trabajo",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Escritorio Home Office",
+                            Precio = 680m,
+                            Stock = 13
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Activo = true,
+                            CategoriaId = 5,
+                            Descripcion = "Zapatillas livianas para correr",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Zapatillas Running",
+                            Precio = 430m,
+                            Stock = 20
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Activo = true,
+                            CategoriaId = 4,
+                            Descripcion = "Polera de algodón para uso diario",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Polera Básica",
+                            Precio = 85m,
+                            Stock = 35
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Activo = true,
+                            CategoriaId = 3,
+                            Descripcion = "Lámpara LED ajustable para lectura",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Lámpara LED Escritorio",
+                            Precio = 115m,
+                            Stock = 24
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Activo = true,
+                            CategoriaId = 7,
+                            Descripcion = "Batería portátil de alta capacidad",
+                            FechaCreacion = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ImagenUrl = "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=80",
+                            Nombre = "Power Bank 20000 mAh",
+                            Precio = 190m,
                             Stock = 18
                         });
                 });
@@ -516,6 +668,17 @@ namespace ProyectoWEB3.Migrations
                     b.Navigation("Producto");
                 });
 
+            modelBuilder.Entity("ProyectoWEB3.Models.DireccionEnvio", b =>
+                {
+                    b.HasOne("ProyectoWEB3.Models.Usuario", "Usuario")
+                        .WithMany("DireccionesEnvio")
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("ProyectoWEB3.Models.Pedido", b =>
                 {
                     b.HasOne("ProyectoWEB3.Models.Usuario", "Usuario")
@@ -598,6 +761,8 @@ namespace ProyectoWEB3.Migrations
             modelBuilder.Entity("ProyectoWEB3.Models.Usuario", b =>
                 {
                     b.Navigation("Carrito");
+
+                    b.Navigation("DireccionesEnvio");
 
                     b.Navigation("Pedidos");
                 });

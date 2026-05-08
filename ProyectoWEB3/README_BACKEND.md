@@ -2,7 +2,7 @@
 
 Esta carpeta es el backend del proyecto ShopLite.
 
-## Tecnologia
+## Tecnología
 
 - ASP.NET Core Web API.
 - C#.

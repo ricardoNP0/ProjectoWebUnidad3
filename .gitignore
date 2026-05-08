@@ -5,8 +5,11 @@
 **/.expo/
 **/dist/
 **/build/
+**/.expo-web-check/
+**/dist-web-test/
+.playwright-cli/
+ProjectoWebUnidad3-santiagoDEV/
 *.user
 *.suo
 .env
 .env.local
-
